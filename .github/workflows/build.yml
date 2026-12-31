@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: 8.14.3
       - run: unzip AppRapide-WearOS*.zip
+      - run: echo "org.gradle.jvmargs=-Xmx4g" >> AppRapide/gradle.properties
       - run: gradle assembleDebug
         working-directory: AppRapide
       - uses: actions/upload-artifact@v4
